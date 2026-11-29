@@ -6,7 +6,6 @@ import { ArrowLink, Container, Label, TextLink } from "@/components/ui";
 import { FadeIn, RevealText } from "@/components/reveal";
 import { HeroScene } from "@/components/hero-scene";
 import { ProjectShowcase } from "@/components/project-showcase";
-import { SecondaryProject } from "@/components/secondary-project";
 import { ClientSites } from "@/components/client-sites";
 import { BrowserFrame } from "@/components/browser-frame";
 import { AiWorkflow } from "@/components/lab/ai-workflow";
@@ -27,6 +26,23 @@ const emasFeatures = [
   ["GPS and geofencing", "Location is captured at check-in and checked against configurable geofences on the server."],
   ["Leave and shifts", "Leave requests with manager and HR approval, plus shift schedules and attendance policies per branch."],
   ["Roles and platforms", "Separate views for employees, HR, admins and owners, on web, Android and iOS from one codebase."],
+];
+
+const agentFeatures = [
+  ["Photo to product", "Recognises the product type from a photo with the MobileCLIP-S0 vision model, on the device. Photos are never uploaded."],
+  [
+    "Reads the label",
+    "Pulls the brand, model and serial number from the label with OCR. Anything it can't read clearly is left for the customer, not guessed.",
+  ],
+  ["Guided support", "Possible causes to check, a drafted support email and a case timeline that follows the request to a resolution."],
+];
+
+const assistantStory = [
+  ["Jun 2025", "Started", "Built from scratch in my final year of college."],
+  ["Calls", "Answers", "Picked up incoming calls and spoke naturally with callers."],
+  ["Enquiries", "Helps", "Handled customer enquiries for restaurants, hotels and hostels."],
+  ["Bookings", "Collects", "Took down each caller's booking details."],
+  ["Jul 2026", "Sold", "Sold to another company. The buyer is confidential."],
 ];
 
 export default function Home() {
@@ -161,33 +177,114 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* (03) Selected work */}
+      {/* (03) AI Support & Resolution Agent: mirrored and lighter than the EMAS flagship */}
       <section className="border-border border-t py-32 sm:py-40">
-        <Container>
-          <div className="mb-16 flex flex-wrap items-end justify-between gap-6">
-            <div>
-              <Label n="03">Selected work</Label>
-              <RevealText text="Things I've built" className="display mt-6 text-6xl sm:text-8xl" />
-            </div>
-            <ArrowLink href="/projects">All work</ArrowLink>
-          </div>
-          <ProjectShowcase items={projects.filter((p) => p.tier === "featured")} />
-          <div className="mt-32">
-            {projects
-              .filter((p) => p.tier === "secondary")
-              .map((p) => (
-                <SecondaryProject key={p.slug} p={p} />
+        <Container className="grid items-center gap-16 lg:grid-cols-12">
+          <FadeIn y={60} className="min-w-0 lg:col-span-7">
+            <Link href="/projects/ai-support-agent" data-cursor="Open" aria-label="AI Support & Resolution Agent case study">
+              <BrowserFrame
+                src="/shots/ai-support-agent.jpg"
+                alt="AI Support & Resolution Agent overview: the guided support screen with on-device product recognition, label reading and case tracking"
+                width={1672}
+                height={941}
+                label="ai-support-agent-teal.vercel.app"
+                sizes="(min-width: 1024px) 55vw, 100vw"
+              />
+            </Link>
+          </FadeIn>
+          <div className="min-w-0 lg:col-span-5">
+            <Label n="03">Co-founded product</Label>
+            <h2 className="display mt-8 text-5xl sm:text-6xl">
+              AI Support <span className="serif text-accent block text-4xl normal-case sm:text-5xl">&amp; Resolution Agent</span>
+            </h2>
+            <p className="text-muted mt-6 text-lg leading-relaxed">
+              AI-powered product support that starts from a photo. It identifies the product, reads the label and guides the customer to support.
+            </p>
+            <p className="text-muted mt-6 font-mono text-xs tracking-[0.15em] uppercase">Sep 2026 – now · In active development</p>
+            <dl className="mt-8">
+              {agentFeatures.map(([t, b], i) => (
+                <div key={t} className="border-border grid grid-cols-[2rem_1fr] border-t py-5">
+                  <span className="text-accent pt-1 font-mono text-xs">0{i + 1}</span>
+                  <div>
+                    <dt className="text-xl font-medium tracking-tight">{t}</dt>
+                    <dd className="text-muted mt-1 leading-relaxed">{b}</dd>
+                  </div>
+                </div>
               ))}
+            </dl>
+            <div className="mt-8 flex flex-wrap items-center gap-6">
+              <a
+                href="https://ai-support-agent-teal.vercel.app/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-accent text-accent-fg inline-flex items-center gap-2 rounded-full px-6 py-3.5 font-mono text-xs tracking-[0.12em] uppercase transition hover:opacity-90"
+              >
+                Try it live ↗<span className="sr-only"> (opens in a new tab)</span>
+              </a>
+              <ArrowLink href="/projects/ai-support-agent">Case study</ArrowLink>
+            </div>
+            <p className="text-muted mt-6 text-sm">Contacting support teams isn&apos;t connected yet.</p>
           </div>
         </Container>
       </section>
 
-      {/* (04) Freelance */}
+      {/* (04) AI Assistant: a finished story, so one wide band with a timeline instead of a product layout */}
+      <section className="border-border border-t py-32 sm:py-40">
+        <Container>
+          <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <Label n="04">Sold product</Label>
+              <h2 className="display mt-8 text-6xl sm:text-8xl">
+                AI <span className="serif text-accent normal-case">Assistant</span>
+              </h2>
+              <p className="text-muted mt-6 max-w-xl text-lg leading-relaxed">
+                An AI voice assistant that picked up the phone for restaurants, hotels and hostels. It spoke naturally with callers, handled their enquiries and
+                took down their booking details.
+              </p>
+            </div>
+            <div className="lg:col-span-5 lg:col-start-8">
+              <p className="text-accent font-mono text-xs tracking-[0.15em] uppercase">Sold · July 2026</p>
+              <p className="display mt-3 text-7xl sm:text-8xl">13 months</p>
+              <p className="text-muted mt-3">from starting it in college to selling it to another company.</p>
+            </div>
+          </div>
+          <ol className="border-border bg-border mt-20 grid gap-px overflow-hidden rounded-2xl border sm:grid-cols-2 lg:grid-cols-5">
+            {assistantStory.map(([when, t, b], i) => (
+              <li key={when} className={`bg-bg p-6 ${i === assistantStory.length - 1 ? "sm:col-span-2 lg:col-span-1" : ""}`}>
+                <p className={`font-mono text-xs tracking-[0.15em] uppercase ${i === 0 || i === assistantStory.length - 1 ? "text-accent" : "text-muted"}`}>
+                  {when}
+                </p>
+                <h3 className="mt-6 text-2xl font-medium tracking-tight">{t}</h3>
+                <p className="text-muted mt-2 text-sm leading-relaxed">{b}</p>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-10">
+            <ArrowLink href="/projects/ai-assistant">Case study</ArrowLink>
+          </div>
+        </Container>
+      </section>
+
+      {/* (05) Selected work */}
+      <section className="border-border border-t py-32 sm:py-40">
+        <Container>
+          <div className="mb-16 flex flex-wrap items-end justify-between gap-6">
+            <div>
+              <Label n="05">Selected work</Label>
+              <RevealText text="Things I've built" className="display mt-6 text-6xl sm:text-8xl" />
+            </div>
+            <ArrowLink href="/projects">All work</ArrowLink>
+          </div>
+          <ProjectShowcase items={projects.filter((p) => p.tier === "featured" && p.slug !== "ai-support-agent")} />
+        </Container>
+      </section>
+
+      {/* (06) Freelance */}
       <section className="border-border border-t py-32 sm:py-40">
         <Container>
           <div className="mb-16 grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-6">
-              <Label n="04">Freelance</Label>
+              <Label n="06">Freelance</Label>
               <h2 className="display mt-6 text-6xl sm:text-8xl">
                 Websites for <span className="serif text-accent normal-case">real businesses.</span>
               </h2>
@@ -205,7 +302,7 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* (05) Expertise */}
+      {/* (07) Expertise */}
       <section className="border-border overflow-hidden border-t py-32 sm:py-40">
         <div className="mb-20 flex w-max whitespace-nowrap" aria-hidden>
           {[0, 1].map((k) => (
@@ -221,7 +318,7 @@ export default function Home() {
         </div>
         <Container className="grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Label n="05">Engineering</Label>
+            <Label n="07">Engineering</Label>
             <h2 className="mt-6 text-4xl font-medium tracking-tight sm:text-5xl">
               Full stack, <span className="serif text-accent">end to end.</span>
             </h2>
@@ -233,12 +330,12 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* (06) AI lab */}
+      {/* (08) AI lab */}
       <section className="border-border border-t py-32 sm:py-40">
         <Container>
           <div className="grid gap-10 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <Label n="06">AI engineering lab</Label>
+              <Label n="08">AI engineering lab</Label>
               <RevealText accent={["not", "sure."]} text="An AI that knows when it's not sure." className="display mt-6 text-5xl sm:text-7xl" />
             </div>
             <p className="text-muted self-end text-lg leading-relaxed lg:col-span-5 lg:col-start-8">
@@ -259,11 +356,11 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* (07) Experiments */}
+      {/* (09) Experiments */}
       <section className="border-border border-t py-32 sm:py-40">
         <Container className="grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Label n="07">Experiments</Label>
+            <Label n="09">Experiments</Label>
             <h2 className="mt-6 text-4xl font-medium tracking-tight sm:text-5xl">
               Small things, <span className="serif text-accent">built to learn.</span>
             </h2>
@@ -288,12 +385,12 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* (08) Writing */}
+      {/* (10) Writing */}
       <section className="border-border border-t py-32 sm:py-40">
         <Container>
           <div className="mb-12 flex flex-wrap items-end justify-between gap-6">
             <div>
-              <Label n="08">Writing</Label>
+              <Label n="10">Writing</Label>
               <h2 className="mt-6 text-4xl font-medium tracking-tight sm:text-5xl">Notes from building</h2>
             </div>
             <ArrowLink href="/blog">All notes</ArrowLink>
