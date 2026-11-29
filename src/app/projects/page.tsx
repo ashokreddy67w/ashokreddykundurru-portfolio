@@ -7,7 +7,7 @@ import { projects } from "@/lib/projects";
 
 export const metadata = pageMetadata(
   "Work",
-  "EMAS Attendance, a QR restaurant ordering SaaS, an AI support agent, SmartLiv and ABHEE, plus live client websites.",
+  "EMAS Attendance, a QR restaurant ordering SaaS, the AI Support & Resolution Agent, SmartLiv and ABHEE, plus live client websites.",
   "/projects",
 );
 
@@ -22,10 +22,10 @@ export default function ProjectsPage() {
         lead={<p>Products, SaaS and client websites. Every project has a live link, a demo or a case study you can open.</p>}
       />
       <Container className="pb-24">
-        <ProjectShowcase items={main} />
+        <ProjectShowcase items={main} heading="h2" />
         <div className="mt-32">
           {secondary.map((p) => (
-            <SecondaryProject key={p.slug} p={p} />
+            <SecondaryProject key={p.slug} p={p} heading="h2" />
           ))}
         </div>
       </Container>

@@ -23,7 +23,7 @@ export default function FreelancePage() {
         }
       />
       <Container className="pb-24">
-        <ClientSites />
+        <ClientSites heading="h2" />
       </Container>
     </>
   );

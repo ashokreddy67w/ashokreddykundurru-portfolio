@@ -18,21 +18,21 @@ export const skillGroups: SkillGroup[] = [
         "A library for building UIs from components and state.",
         "Interactive dashboards and tools.",
         "Component-driven UIs for every product I've built.",
-        ["emas-attendance", "smartliv-abhee", "panditdesk", "ai-support-agent"],
+        ["emas-attendance", "smartliv-abhee", "ai-support-agent"],
       ),
       s(
         "Next.js",
         "A React framework with routing, server rendering and APIs.",
         "Production web apps and SaaS portals.",
         "App Router apps with server components and API routes, including this site.",
-        ["emas-attendance", "panditdesk", "ai-support-agent"],
+        ["emas-attendance", "ai-support-agent"],
       ),
       s(
         "TypeScript",
         "JavaScript with static types.",
         "Everywhere the codebase must stay maintainable.",
         "Default language for all my frontend and Node work.",
-        ["emas-attendance", "smartliv-abhee", "panditdesk", "ai-support-agent"],
+        ["emas-attendance", "smartliv-abhee", "ai-support-agent"],
       ),
       s("JavaScript", "The language of the web.", "Browser and Node.js.", "Foundation under all my TypeScript work.", []),
       s("HTML", "The structure of web pages.", "Semantic, accessible markup.", "Semantic structure and accessibility basics.", []),
@@ -40,7 +40,6 @@ export const skillGroups: SkillGroup[] = [
       s("Tailwind CSS", "Utility-first CSS framework.", "Fast, consistent UI styling.", "Design tokens and responsive UIs across projects.", [
         "emas-attendance",
         "smartliv-abhee",
-        "panditdesk",
       ]),
     ],
   },
@@ -66,7 +65,6 @@ export const skillGroups: SkillGroup[] = [
       s("JPA", "The Java persistence specification.", "Repository-based data access.", "Spring Data JPA repositories and queries.", []),
       s("REST APIs", "Resource-oriented HTTP APIs.", "Every client–server product.", "Designed and built the APIs behind my products.", [
         "emas-attendance",
-        "panditdesk",
         "ai-support-agent",
       ]),
     ],
@@ -83,7 +81,7 @@ export const skillGroups: SkillGroup[] = [
       ),
       s("MySQL", "A popular relational database.", "Web application storage.", "Relational schemas and SQL queries.", []),
       s("MongoDB", "A document database.", "Flexible, schema-light data.", "Document modelling for prototypes.", []),
-      s("Supabase", "Hosted Postgres with auth and APIs.", "Fast SaaS backends.", "PanditDesk's database and auth.", ["panditdesk"]),
+      s("Supabase", "Hosted Postgres with auth and APIs.", "Fast SaaS backends.", "Database and auth for SaaS backends.", []),
     ],
   },
   {
@@ -119,7 +117,7 @@ export const skillGroups: SkillGroup[] = [
         "RAG",
         "Retrieval-augmented generation: give a model the right documents before it answers.",
         "Grounded answers over your own data.",
-        "Retrieval with embeddings and vector search, the same idea used in my support agent's catalogue matching.",
+        "Retrieval with embeddings and vector search, the same idea behind the catalogue matching in an early AI Support & Resolution Agent prototype.",
         ["ai-support-agent"],
       ),
       s(

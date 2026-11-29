@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, Geist_Mono, Inter, Instrument_Serif } from "next/font/google";
 import { Nav } from "@/components/nav";
 import { Footer } from "@/components/footer";
 import { Cursor } from "@/components/cursor";
@@ -16,13 +16,20 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
+  preload: false, // only code blocks use it now, so it loads on the pages that show code
+});
+
+// Body, navigation, buttons and labels. Self-hosted by next/font at build time: no request to Google at runtime.
+const inter = Inter({
+  variable: "--font-inter",
+  subsets: ["latin"],
 });
 
 const serif = Instrument_Serif({
   variable: "--font-serif",
   subsets: ["latin"],
   weight: "400",
-  style: ["italic", "normal"],
+  style: "italic", // .serif is always italic; the upright cut was downloaded but never used
 });
 
 export const metadata: Metadata = {
@@ -31,7 +38,6 @@ export const metadata: Metadata = {
   description: site.description,
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
-  alternates: { canonical: "/" },
   // favicon.ico is picked up from this folder; the rest live in public/ so their URLs never change between builds.
   icons: {
     icon: [
@@ -40,7 +46,8 @@ export const metadata: Metadata = {
     ],
     apple: [{ url: "/apple-icon.png", sizes: "180x180" }],
   },
-  openGraph: { type: "website", siteName: site.name, title: site.title, description: site.description, url: "/", locale: "en_US" },
+  // No url here: each page sets its own og:url, so pages without one (the 404) do not claim the homepage.
+  openGraph: { type: "website", siteName: site.name, title: site.title, description: site.description, locale: "en_US" },
   twitter: { card: "summary_large_image", title: site.title, description: site.description },
 };
 
@@ -54,9 +61,30 @@ const personJsonLd = {
   url: site.url,
   jobTitle: site.role,
   email: `mailto:${site.email}`,
-  description: "Founder of EMAS Attendance, Full-Stack Developer and AI Builder working on SaaS products, backend systems and AI-powered solutions.",
-  worksFor: { "@type": "Organization", name: "EMAS Attendance", url: "https://emasattendance.com/", founder: { "@id": `${site.url}/#person` } },
-  sameAs: socials.map((s) => s.href),
+  description:
+    "Co-Founder, Full-Stack Developer and AI Engineer. Co-Founder of EMAS Attendance and the AI Support & Resolution Agent, writing the code for SaaS products, backend systems and AI-powered applications.",
+  // Only technologies shown in the portfolio's own project stacks and case studies.
+  knowsAbout: [
+    "Full-stack development",
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Tailwind CSS",
+    "Java",
+    "Spring Boot",
+    "Python",
+    "FastAPI",
+    "PostgreSQL",
+    "Redis",
+    "REST APIs",
+    "Multi-tenant SaaS",
+    "Capacitor",
+    "Computer vision",
+    "Optical character recognition",
+    "On-device machine learning",
+    "ONNX Runtime",
+  ],
+  sameAs: [...socials.map((s) => s.href), "https://emasattendance.com/founder"],
 };
 
 const websiteJsonLd = {
@@ -72,9 +100,12 @@ const websiteJsonLd = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${serif.variable} h-full antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${inter.variable} ${geistSans.variable} ${geistMono.variable} ${serif.variable} h-full antialiased`} suppressHydrationWarning>
       <head>
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify([personJsonLd, websiteJsonLd]).replace(/</g, "\\u003c") }} />
+        {/* One object per script: some browser tools crash on a JSON-LD array (r["@context"] is undefined). */}
+        {[personJsonLd, websiteJsonLd].map((ld) => (
+          <script key={ld["@id"]} type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
+        ))}
       </head>
       <body className="flex min-h-full flex-col font-sans">
         <a

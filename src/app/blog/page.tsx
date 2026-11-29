@@ -7,6 +7,8 @@ export const metadata = pageMetadata(
   "Writing",
   "Engineering notes on Java, Spring Boot, full-stack work, databases, AI, system design and building a SaaS product.",
   "/blog",
+  "website",
+  false, // noindex until a real article is published; drafts are noindex too
 );
 
 export default function BlogPage() {

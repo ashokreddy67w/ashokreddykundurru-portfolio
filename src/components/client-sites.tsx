@@ -3,7 +3,7 @@ import { BrowserFrame } from "@/components/browser-frame";
 import { FadeIn } from "@/components/reveal";
 
 // Staggered two-column gallery of live client websites; every card links to the real site.
-export function ClientSites({ limit }: { limit?: number }) {
+export function ClientSites({ limit, heading: H = "h3" }: { limit?: number; heading?: "h2" | "h3" }) {
   const sites = limit ? clientSites.slice(0, limit) : clientSites;
   return (
     <ul className="grid gap-x-10 gap-y-20 md:grid-cols-2">
@@ -24,7 +24,7 @@ export function ClientSites({ limit }: { limit?: number }) {
                   <p className="text-muted font-mono text-[11px] tracking-[0.15em] uppercase">
                     {s.kind} · {s.place}
                   </p>
-                  <h3 className="group-hover:text-accent mt-2 text-2xl font-medium tracking-tight transition sm:text-3xl">{s.name}</h3>
+                  <H className="group-hover:text-accent mt-2 text-2xl font-medium tracking-tight transition sm:text-3xl">{s.name}</H>
                   <p className="text-muted mt-2">{s.summary}</p>
                   <p className="text-muted mt-3 font-mono text-[11px] tracking-wider uppercase">{s.stack.join(" · ")}</p>
                 </div>

@@ -1,4 +1,5 @@
 import { pageMetadata } from "@/lib/metadata";
+import { site } from "@/lib/site";
 import Image from "next/image";
 import { Container, Label, TextLink } from "@/components/ui";
 import { Chapter } from "@/components/chapter";
@@ -9,11 +10,24 @@ import { BrowserFrame } from "@/components/browser-frame";
 import { ProjectActions } from "@/components/project-actions";
 import { getProject } from "@/lib/projects";
 
-export const metadata = pageMetadata(
-  "EMAS Attendance — Founder Case Study",
-  "Ashok Reddy Kundurru's founder case study of EMAS Attendance: an employee management product, its architecture, working features and development plans.",
-  "/emas",
-);
+const title = "EMAS Attendance — Co-Founder Case Study";
+const description =
+  "Ashok Reddy Kundurru's co-founder case study of EMAS Attendance: an attendance and workforce management SaaS, its architecture, features and plans.";
+
+export const metadata = pageMetadata(title, description, "/emas");
+
+// EMAS describes itself at emasattendance.com; reference that entity instead of duplicating it.
+const webPageJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "WebPage",
+  "@id": `${site.url}/emas#webpage`,
+  url: `${site.url}/emas`,
+  name: title,
+  description,
+  isPartOf: { "@id": `${site.url}/#website` },
+  author: { "@id": `${site.url}/#person` },
+  about: { "@id": "https://emasattendance.com/#software", name: "EMAS Attendance", url: "https://emasattendance.com/" },
+};
 
 const works = [
   ["Attendance", "Check-in and check-out from the app, with break tracking and work-from-home and outdoor-duty states."],
@@ -54,16 +68,19 @@ export default function EmasPage() {
   const p = getProject("emas-attendance")!;
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageJsonLd).replace(/</g, "\\u003c") }} />
       <section className="relative overflow-hidden">
         <Container className="pt-36 pb-20 sm:pt-44">
-          <Label>Founder &amp; product builder · {p.when}</Label>
+          <Label>
+            {p.role} · {p.when}
+          </Label>
           <div className="mt-10 flex flex-wrap items-end gap-x-10 gap-y-6">
             <Image src="/shots/emas-icon.png" alt="EMAS app icon" width={140} height={140} priority className="rounded-[2rem]" />
             <RevealText as="h1" onLoad text="EMAS" className="display text-[28vw] leading-[0.8] lg:text-[18rem]" />
           </div>
           <p className="serif text-accent mt-4 text-5xl sm:ml-[30%] sm:text-7xl">Attendance</p>
           <p className="text-muted mt-14 max-w-2xl text-xl leading-relaxed sm:ml-[30%]">{p.intro}</p>
-          <p className="text-muted mt-8 font-mono text-xs tracking-[0.15em] uppercase sm:ml-[30%]">{p.commits} · live as EMAS Attence</p>
+          <p className="text-muted mt-8 font-mono text-xs tracking-[0.15em] uppercase sm:ml-[30%]">{p.commits} · Live at emasattendance.com</p>
           <div className="mt-10 sm:ml-[30%]">
             <ProjectActions p={p} caseStudy={false} />
           </div>

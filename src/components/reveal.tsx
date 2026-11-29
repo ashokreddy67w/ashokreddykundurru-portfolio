@@ -8,7 +8,8 @@ gsap.registerPlugin(ScrollTrigger);
 
 const reduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// Splits text into words that slide up from a mask. Screen readers get the plain text.
+// Splits text into words that slide up from a mask. The words are the only copy of the text, so screen readers
+// and crawlers read it once (a hidden duplicate made extracted headings read twice).
 export function RevealText({
   text,
   as: Tag = "h2",
@@ -48,9 +49,8 @@ export function RevealText({
 
   return (
     <Tag ref={ref as never} className={className} data-reveal-line>
-      <span className="sr-only">{text}</span>
       {text.split(" ").map((w, i) => (
-        <span key={i} className="line-mask" aria-hidden>
+        <span key={i} className="line-mask">
           <span data-word className={accent.includes(w.replace(/[.,]/g, "")) ? "serif text-accent" : undefined}>
             {w}&nbsp;
           </span>

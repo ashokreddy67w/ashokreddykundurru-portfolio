@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-// The decision rule behind the AI support agent, simplified: combine evidence, then either
+// The decision rule from the early AI Support & Resolution Agent prototype, simplified: combine evidence, then either
 // answer, or ask for a better photo. Runs locally; no model is called.
 export function decide(ocr: number, visual: number, threshold: number) {
   const score = 0.55 * ocr + 0.45 * visual;

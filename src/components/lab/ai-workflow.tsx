@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-// The AI support agent's pipeline, step by step. Outputs are illustrative examples, not live results.
+// The early AI Support & Resolution Agent prototype's catalogue-matching pipeline, step by step. Outputs are illustrative examples, not live results.
 const steps = [
   {
     key: "photo",
@@ -41,7 +41,7 @@ export function AiWorkflow() {
   const step = steps[active];
   return (
     <div className="grid gap-8 lg:grid-cols-12">
-      <ol className="lg:col-span-5" aria-label="AI support agent pipeline">
+      <ol className="lg:col-span-5" aria-label="Early AI Support & Resolution Agent prototype pipeline">
         {steps.map((s, i) => (
           <li key={s.key}>
             <button
@@ -66,7 +66,7 @@ export function AiWorkflow() {
         </p>
         <h3 className="mt-3 text-3xl font-medium tracking-tight">{step.title}</h3>
         <p className="text-muted mt-4 text-lg leading-relaxed">{step.what}</p>
-        <pre className="bg-code text-accent mt-6 overflow-x-auto rounded-md p-5 font-mono text-sm leading-relaxed">{step.out}</pre>
+        <pre className="bg-code text-accent font-code mt-6 overflow-x-auto rounded-md p-5 text-sm leading-relaxed">{step.out}</pre>
         <p className="text-muted mt-3 font-mono text-[11px] tracking-wider uppercase">Illustrative output</p>
         <div className="mt-6 flex gap-3">
           <button

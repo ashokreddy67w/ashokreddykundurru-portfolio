@@ -3,12 +3,19 @@ import { pageMetadata } from "@/lib/metadata";
 import { PageHero, TextLink } from "@/components/ui";
 import { Chapter } from "@/components/chapter";
 import { SkillExplorer } from "@/components/skill-explorer";
+import { getProject } from "@/lib/projects";
+import { socials } from "@/lib/social";
 
 export const metadata = pageMetadata(
   "About",
-  "Ashok Reddy Kundurru: software developer, founder of EMAS Attendance and freelance web developer, building practical products across full-stack, backend and AI.",
+  "Ashok Reddy Kundurru: Co-Founder, Full-Stack Developer and AI Engineer. Co-founder of EMAS Attendance and the AI Support & Resolution Agent, and a freelance web developer.",
   "/about",
 );
+
+// Roles and dates come from the project data, so this list matches the case studies.
+const work = ["emas-attendance", "ai-support-agent", "smartliv-abhee", "qr-restaurant-ordering", "ai-assistant"].map((slug) => getProject(slug)!);
+const profile = (key: "linkedin" | "github") => socials.find((s) => s.key === key)!.href;
+const projectHref = (slug: string) => (slug === "emas-attendance" ? "/emas" : `/projects/${slug}`);
 
 const areas = [
   ["Full-stack development", "Java, Spring Boot, React, Next.js, TypeScript, JavaScript and REST APIs."],
@@ -36,17 +43,43 @@ export default function AboutPage() {
       />
       <PageHero
         label="About"
-        title="Developer. Founder."
+        title="Developer. Co-Founder."
         lead={
           <p>
-            I&apos;m {site.name}, a software developer and founder, interested in building practical technology products and solving real-world problems through
-            software.
+            I&apos;m {site.name}, a co-founder, full-stack developer and AI engineer, interested in building practical technology products and solving
+            real-world problems through software. I write the code for the products I build.
           </p>
         }
       />
 
+      <Chapter n="01" label="At a glance">
+        <dl className="grid max-w-3xl gap-x-10 gap-y-1 sm:grid-cols-[10rem_1fr] sm:gap-y-6">
+          <dt className="mt-5 font-mono text-xs tracking-[0.15em] uppercase first:mt-0 sm:mt-0">Name</dt>
+          <dd className="text-fg">{site.name}</dd>
+          <dt className="mt-5 font-mono text-xs tracking-[0.15em] uppercase first:mt-0 sm:mt-0">Role</dt>
+          <dd className="text-fg">Co-Founder · Full-Stack Developer · AI Engineer</dd>
+          <dt className="mt-5 font-mono text-xs tracking-[0.15em] uppercase first:mt-0 sm:mt-0">Products</dt>
+          <dd className="text-fg">
+            <TextLink href="/emas">EMAS Attendance</TextLink>: co-founder, live at emasattendance.com.
+            <br />
+            <TextLink href="/projects/ai-support-agent">AI Support &amp; Resolution Agent</TextLink>: co-founder, in active development.
+          </dd>
+          <dt className="mt-5 font-mono text-xs tracking-[0.15em] uppercase first:mt-0 sm:mt-0">Also</dt>
+          <dd className="text-fg">
+            <TextLink href="/freelance">Freelance web development</TextLink> for businesses.
+          </dd>
+          <dt className="mt-5 font-mono text-xs tracking-[0.15em] uppercase first:mt-0 sm:mt-0">Main stack</dt>
+          <dd className="text-fg">Next.js, React, TypeScript, Java and Spring Boot, Python and FastAPI, PostgreSQL</dd>
+          <dt className="mt-5 font-mono text-xs tracking-[0.15em] uppercase first:mt-0 sm:mt-0">Profiles</dt>
+          <dd className="text-fg">
+            <TextLink href={profile("linkedin")}>LinkedIn</TextLink> · <TextLink href={profile("github")}>GitHub</TextLink> ·{" "}
+            <TextLink href="/contact">Contact</TextLink>
+          </dd>
+        </dl>
+      </Chapter>
+
       <Chapter
-        n="01"
+        n="02"
         label="What I do"
         title={
           <>
@@ -56,20 +89,42 @@ export default function AboutPage() {
       >
         <div className="max-w-2xl space-y-6">
           <p>
-            I&apos;m the founder of <TextLink href="/emas">EMAS Attendance</TextLink>, where I&apos;m developing an employee management and attendance platform.
-            My <TextLink href="https://emasattendance.com/founder">founder page</TextLink> is on the EMAS site.
+            I&apos;m a co-founder of <TextLink href="/emas">EMAS Attendance</TextLink>, where I&apos;m developing an employee management and attendance
+            platform. My <TextLink href="https://emasattendance.com/founder">profile</TextLink> is on the EMAS site.
+          </p>
+          <p>
+            I&apos;m also a co-founder of the <TextLink href="/projects/ai-support-agent">AI Support &amp; Resolution Agent</TextLink>, an AI-powered product
+            support and resolution platform in active development.
           </p>
           <p>Alongside product development, I work on freelance website development, SaaS applications, backend systems and AI-powered applications.</p>
           <p>
             Projects I&apos;ve worked on include EMAS Attendance, a{" "}
-            <TextLink href="/projects/qr-restaurant-ordering">QR-based restaurant ordering SaaS</TextLink>, an{" "}
-            <TextLink href="/projects/ai-support-agent">AI support agent</TextLink>, <TextLink href="/projects/smartliv-abhee">SmartLiv</TextLink> and other{" "}
-            <TextLink href="/freelance">business websites</TextLink>. <TextLink href="/projects">See the work</TextLink>.
+            <TextLink href="/projects/qr-restaurant-ordering">QR-based restaurant ordering SaaS</TextLink>, the{" "}
+            <TextLink href="/projects/ai-support-agent">AI Support &amp; Resolution Agent</TextLink>,{" "}
+            <TextLink href="/projects/smartliv-abhee">SmartLiv</TextLink> and other <TextLink href="/freelance">business websites</TextLink>.{" "}
+            <TextLink href="/projects">See the work</TextLink>.
           </p>
         </div>
       </Chapter>
 
-      <Chapter n="02" label="Experience and interests">
+      <Chapter n="03" label="Work">
+        <ul className="max-w-3xl">
+          {work.map((p) => (
+            <li key={p.slug} className="border-border grid gap-1 border-t py-5 first:border-t-0 first:pt-0 sm:grid-cols-[1fr_auto] sm:gap-6">
+              <div>
+                <TextLink href={projectHref(p.slug)}>{p.name}</TextLink>
+                <p className="mt-1">{p.role}</p>
+              </div>
+              <p className="font-mono text-xs tracking-[0.15em] uppercase sm:pt-1.5 sm:text-right">
+                {p.when}
+                {p.outcome && <span className="block">{p.outcome}</span>}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </Chapter>
+
+      <Chapter n="04" label="Experience and interests">
         <ol className="grid gap-x-10 gap-y-12 sm:grid-cols-2">
           {areas.map(([t, b], i) => (
             <li key={t}>
@@ -82,7 +137,7 @@ export default function AboutPage() {
       </Chapter>
 
       <Chapter
-        n="03"
+        n="05"
         label="How I learn"
         title={
           <>
@@ -96,11 +151,11 @@ export default function AboutPage() {
         </p>
       </Chapter>
 
-      <Chapter n="04" label="Toolkit">
+      <Chapter n="06" label="Toolkit">
         <SkillExplorer />
       </Chapter>
 
-      <Chapter n="05" label="Say hello">
+      <Chapter n="07" label="Say hello">
         <p className="text-fg max-w-2xl text-2xl leading-snug">
           I&apos;m always interested in connecting with developers, founders and people working on interesting technology products.{" "}
           <TextLink href="/contact">Get in touch</TextLink>.

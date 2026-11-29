@@ -196,8 +196,8 @@ export default function LabPage() {
 
         <Lesson id="ai" eyebrow="AI engineering" title="Vision models, with guardrails">
           <p>
-            An experiment from my AI support agent work: ask a local model what&apos;s in a photo, then verify before answering. Shown as code only, nothing
-            runs here.
+            An experiment from an early prototype of the AI Support &amp; Resolution Agent: ask a local model what&apos;s in a photo, then verify before
+            answering. Shown as code only, nothing runs here.
           </p>
           <CodeBlock code={ai} lang="ts" title="identify.ts" />
           <p>And here is the decision rule that sits after the model, simplified and playable:</p>
