@@ -26,7 +26,14 @@ const clip = (s: string) => (s.length <= 160 ? s : `${s.slice(0, 157).replace(/\
 
 export async function generateMetadata({ params }: PageProps<"/projects/[slug]">): Promise<Metadata> {
   const p = getProject((await params).slug);
-  return p ? pageMetadata(`${p.name} ${p.status ? "— Project Overview" : "— Case Study"}`, clip(`${p.status ? "Planned project" : "Development case study"} by Ashok Reddy Kundurru: ${p.oneLine}. ${p.intro}`), `/projects/${p.slug}`, "website") : {};
+  return p
+    ? pageMetadata(
+        `${p.name} ${p.status ? "— Project Overview" : "— Case Study"}`,
+        clip(`${p.status ? "Planned project" : "Development case study"} by Ashok Reddy Kundurru: ${p.oneLine}. ${p.intro}`),
+        `/projects/${p.slug}`,
+        "website",
+      )
+    : {};
 }
 
 // Mirrors the visible breadcrumb: Home / Projects / project name.
@@ -156,8 +163,14 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
       ))}
       <Container className="pt-36 pb-12 sm:pt-44">
         <nav aria-label="Breadcrumb" className="text-muted mb-8 flex items-center gap-3 text-sm">
-          <Link href="/" className="link-u -my-2 py-2">Home</Link><span aria-hidden>/</span>
-          <Link href="/projects" className="link-u -my-2 py-2">Projects</Link><span aria-hidden>/</span>
+          <Link href="/" className="link-u -my-2 py-2">
+            Home
+          </Link>
+          <span aria-hidden>/</span>
+          <Link href="/projects" className="link-u -my-2 py-2">
+            Projects
+          </Link>
+          <span aria-hidden>/</span>
           <span aria-current="page">{p.name}</span>
         </nav>
         {p.status && (
@@ -212,7 +225,9 @@ export default async function ProjectPage({ params }: PageProps<"/projects/[slug
           {/* blank line = new paragraph; a paragraph wrapped in ** is the bold takeaway */}
           {p.problem.split("\n\n").map((para) =>
             para.startsWith("**") && para.endsWith("**") ? (
-              <p key={para} className="font-semibold">{para.slice(2, -2)}</p>
+              <p key={para} className="font-semibold">
+                {para.slice(2, -2)}
+              </p>
             ) : (
               <p key={para}>{para}</p>
             ),
