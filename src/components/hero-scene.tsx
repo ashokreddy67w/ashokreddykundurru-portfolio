@@ -41,9 +41,11 @@ export function HeroScene({ className = "" }: { className?: string }) {
     let timer: ReturnType<typeof setTimeout> | undefined;
     const load = () => {
       if (cancelled) return;
-      void import("three").then((THREE) => {
-        if (!cancelled && mount.current) cleanup = start(THREE, mount.current);
-      }).catch(() => {}); // Decorative scene: content remains usable if loading fails.
+      void import("three")
+        .then((THREE) => {
+          if (!cancelled && mount.current) cleanup = start(THREE, mount.current);
+        })
+        .catch(() => {}); // Decorative scene: content remains usable if loading fails.
     };
     const schedule = () => {
       timer = setTimeout(() => {

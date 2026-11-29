@@ -13,10 +13,31 @@ const intents: Intent[] = [
     id: "resolution",
     keywords: ["resolution", "resolution agent", "email automation", "support email", "langgraph", "multimodal", "coming soon", "upcoming", "next project"],
   },
+  // Before "qr" so "restaurant booking calls" goes here; "restaurant ordering" still scores higher for qr.
+  {
+    id: "voice",
+    keywords: [
+      "voice",
+      "voice assistant",
+      "ai assistant",
+      "calls",
+      "phone calls",
+      "caller",
+      "callers",
+      "hotel",
+      "hotels",
+      "hostel",
+      "hostels",
+      "booking",
+      "sold",
+      "sell",
+      "sale",
+      "college",
+    ],
+  },
   { id: "qr", keywords: ["qr", "restaurant", "ordering", "menu", "food", "table"] },
   { id: "ai-agent", keywords: ["support agent", "ai agent", "agent", "photo", "image", "identify", "identification", "ocr", "clip"] },
   { id: "smartliv", keywords: ["smartliv", "smart liv", "abhee", "smart home", "switchboard", "home automation"] },
-  { id: "panditdesk", keywords: ["panditdesk", "pandit", "priest", "priests", "ceremony"] },
   {
     id: "emas",
     keywords: ["emas", "attendance", "attence", "check-in", "check in", "geofence", "geofencing", "gps", "leave", "shift", "flagship", "your product"],
@@ -92,7 +113,7 @@ export function reply(question: string): Reply {
       };
     case "about":
       return {
-        text: "Ashok Reddy Kundurru is a software developer and founder. He's building EMAS Attendance, an employee management and attendance platform, and works as a freelance full-stack developer on business websites, SaaS platforms, backend systems and AI-powered applications.",
+        text: "Ashok Reddy Kundurru is a Co-Founder, Full-Stack Developer and AI Engineer. He's a co-founder of EMAS Attendance, an attendance and workforce management SaaS, and of the AI Support & Resolution Agent, an AI-powered product support platform in active development. He writes the code for both, and works as a freelance full-stack developer on business websites, SaaS platforms, backend systems and AI-powered applications.",
         links: [{ label: "About Ashok Reddy Kundurru", href: "/about" }],
         chips: ["What is EMAS?", "What's your tech stack?"],
       };
@@ -100,14 +121,18 @@ export function reply(question: string): Reply {
       return projectReply("emas-attendance", "It's live at emasattendance.com.");
     case "resolution":
       return projectReply("ai-support-agent");
+    case "voice":
+      return {
+        text: "AI Assistant (sold, July 2026): an AI-powered voice assistant Ashok Reddy Kundurru built from scratch, starting in June 2025 during his final year of college. It answered incoming calls, spoke naturally with callers, handled customer enquiries and collected booking details for restaurants, hotels and hostels. He sold it in July 2026, so it is not an active product and has no public demo.",
+        links: [{ label: "AI Assistant", href: "/projects/ai-assistant" }],
+        chips: ["Show me your projects", "What is EMAS?"],
+      };
     case "qr":
       return projectReply("qr-restaurant-ordering");
     case "ai-agent":
       return projectReply("ai-support-agent");
     case "smartliv":
       return projectReply("smartliv-abhee");
-    case "panditdesk":
-      return projectReply("panditdesk");
     case "projects":
       return {
         text: `Main projects: ${projects.map((p) => (p.status ? `${p.name} (coming soon)` : p.name)).join(", ")}. Each has its own page, and most have a live site or demo.`,
@@ -143,9 +168,9 @@ export function reply(question: string): Reply {
       };
     case "ai":
       return {
-        text: "Ashok Reddy Kundurru works with machine learning, LLMs, RAG, fine-tuning, computer vision (OpenCV, vision models) and local AI with Ollama. He's especially interested in AI that admits uncertainty instead of guessing, like his AI support agent.",
+        text: "Ashok Reddy Kundurru works with machine learning, LLMs, RAG, fine-tuning, computer vision (OpenCV, vision models) and local AI with Ollama. He's especially interested in AI that admits uncertainty instead of guessing, like the AI Support & Resolution Agent.",
         links: [
-          { label: "AI support agent", href: "/projects/ai-support-agent" },
+          { label: "AI Support & Resolution Agent", href: "/projects/ai-support-agent" },
           { label: "Try the AI lab", href: "/lab#ai" },
         ],
         chips: ["Tell me about the AI agent"],

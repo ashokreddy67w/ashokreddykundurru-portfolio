@@ -59,7 +59,7 @@ export function GeofenceDemo() {
         {slider("North / South offset", dy, setDy, -220, 220)}
         {slider("Geofence radius", radius, setRadius, 20, 200)}
         <div className="border-border mt-auto rounded-md border p-4">
-          <p className="text-muted font-mono text-xs">distance = haversine(office, employee)</p>
+          <p className="text-muted font-code text-xs">distance = haversine(office, employee)</p>
           <p className="mt-1 text-2xl font-semibold">{Math.round(d)} m</p>
           <p className={`mt-1 text-sm font-medium ${inside ? "text-accent" : "text-red-500"}`}>
             {inside ? "✓ Check-in allowed" : "✗ Outside the geofence, check-in rejected"}

@@ -22,7 +22,7 @@ export function CodeBlock({ code, lang, title }: { code: string; lang: string; t
           <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
         </button>
       </div>
-      <pre className="overflow-x-auto p-4 font-mono text-[13px] leading-relaxed">
+      <pre className="font-code overflow-x-auto p-4 text-[13px] leading-relaxed">
         <code>
           {tokenize(code, lang).map((t, i) =>
             t.kind === "plain" ? (

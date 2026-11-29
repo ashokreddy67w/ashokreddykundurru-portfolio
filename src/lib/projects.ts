@@ -9,7 +9,7 @@ export type Project = {
   when: string;
   oneLine: string;
   role: string;
-  commits: string | null; // from git history; null when not tracked
+  commits: string | null; // code authorship note, backed by git history; null when not tracked
   shots: Shot[];
   intro: string;
   problem: string;
@@ -22,6 +22,9 @@ export type Project = {
   status?: "coming-soon"; // planned or in development: never shown as built or deployed
   category?: string;
   plan?: Plan;
+  // Live projects only: what works today, known limits, and what is planned but not live.
+  currentStatus?: { working: string[]; limitations: string[]; planned: string[] };
+  outcome?: string; // past products, e.g. "Sold — July 2026"; shown where the date or a screenshot would be
 };
 
 export type Plan = {
@@ -42,15 +45,15 @@ export const projects: Project[] = [
     tier: "flagship",
     when: "Jul 2026 – now",
     oneLine: "Employee management and attendance for office, remote and field teams",
-    role: "Founder & product builder",
-    commits: "395 commits, all mine",
+    role: "Co-Founder",
+    commits: "All code written by me",
     shots: [
       desktop("/shots/emas-site.jpg", "EMAS product website hero", "emasattendance.com, the live product site"),
       desktop("/shots/emas-features.jpg", "EMAS feature overview", "Features: attendance, leave, GPS, shifts, roles"),
       desktop("/shots/emas-how.jpg", "EMAS how it works", "Onboarding flow from organization setup to attendance review"),
     ],
     intro:
-      "EMAS is my own product: an employee management and attendance platform. Employees check in from their phone, managers see who's in, and HR gets clean records and leave approvals.",
+      "EMAS is the attendance and workforce management SaaS I co-founded, and I write its code. Employees check in from their phone, managers see who's in, and HR gets clean records and leave approvals.",
     problem:
       "A lot of teams still track attendance on spreadsheets, paper registers and WhatsApp. Nobody can say for sure who checked in, where, or when, and every branch does it a bit differently.",
     contribution: [
@@ -88,50 +91,10 @@ export const projects: Project[] = [
     linkNote: null,
   },
   {
-    slug: "panditdesk",
-    name: "PanditDesk",
-    tier: "featured",
-    when: "Apr – Sep 2026",
-    oneLine: "Practice management SaaS for Hindu priests in the US",
-    role: "Developer in a small team at Avison Technologies",
-    commits: "184 of ~350 commits were mine",
-    shots: [{ src: "/shots/panditdesk.jpg", alt: "PanditDesk website", caption: "PanditDesk public site (local build)", width: 1280, height: 720 }],
-    intro:
-      "PanditDesk helps priests run their practice: customers, ceremonies, a calendar, reminders and payments, in one place. I built it with a small team at Avison Technologies.",
-    problem: "Priests juggle bookings and reminders across phone calls, paper diaries and a handful of apps. Follow-ups get missed.",
-    contribution: [
-      "Priest portal: dashboard, customers, ceremonies and calendar",
-      "SMS, WhatsApp and email reminders",
-      "Calendar feed for Google, Apple and Outlook",
-      "Admin 'view as priest' with an audit log",
-      "Installable PWA with an offline page",
-    ],
-    features: [
-      "Multi-tenant priest portal",
-      "Reminders over SMS, WhatsApp and email",
-      "One iCal feed that works in every calendar app",
-      "Audited support impersonation",
-      "Installable PWA",
-    ],
-    stack: ["Next.js", "TypeScript", "Tailwind CSS", "Supabase", "Stripe", "Twilio", "Resend"],
-    challenges: [
-      {
-        title: "One .ics feed instead of three integrations",
-        body: "A token-protected iCal URL works in Google, Apple and Outlook. No OAuth apps to maintain.",
-      },
-      {
-        title: "Support access that leaves a trail",
-        body: "Admins view a priest's account through a signed, one-hour cookie, with a visible banner and an audit log entry.",
-      },
-    ],
-    links: [],
-    linkNote: "Private codebase, not publicly launched.",
-  },
-  {
     slug: "qr-restaurant-ordering",
     name: "QR Restaurant Ordering SaaS",
     tier: "featured",
-    when: "Feb – Mar 2026",
+    when: "Mar 2026",
     oneLine: "Multi-restaurant ordering: customers scan a table QR, restaurants run orders, tables and billing",
     role: "Full-stack developer",
     commits: null,
@@ -175,51 +138,71 @@ export const projects: Project[] = [
   },
   {
     slug: "ai-support-agent",
-    name: "AI Support Agent",
+    name: "AI Support & Resolution Agent",
     tier: "featured",
     when: "Sep 2026 – now",
-    oneLine: "Turn a product photo into support-ready information",
-    role: "Solo build",
+    oneLine: "AI-powered product support and resolution, starting from a photo",
+    role: "Co-Founder",
     commits: null,
     shots: [
       {
         src: "/shots/ai-support-agent.jpg",
-        alt: "AI Support Agent overview: the guided support screen on a laptop, with product recognition, label text extraction, guided troubleshooting, support request generation and case tracking",
-        caption: "AI Support Agent: identify, investigate, resolve",
+        alt: "AI Support & Resolution Agent overview: the guided support screen on a laptop, with on-device product recognition, label text extraction, a guided support journey, a drafted support request and case tracking",
+        caption: "AI Support & Resolution Agent: identify, investigate, resolve",
         width: 1672,
         height: 941,
       },
     ],
     intro:
-      "An AI-powered assistant that identifies products, gathers visual evidence and helps customers start the support process without repeatedly answering basic product questions.",
+      "An independent AI-powered product support and resolution platform I co-founded, in active development. It helps customers identify their product from a photo, look into the problem and reach support without repeatedly answering basic product questions.",
     problem:
-      "Support conversations often waste time asking customers, “Which model do you have?”\n\nCustomers struggle to find model numbers, read product labels, or explain exactly what they're seeing.\n\nAI Support Agent starts with a photo instead. It extracts product information, compares visual evidence, and identifies the product when confidence is sufficient. If the evidence is unclear, it asks for a better photo rather than guessing.\n\n**Less back-and-forth. Better product identification. More informed support conversations.**",
+      "Support conversations often waste time asking customers, “Which model do you have?”\n\nCustomers struggle to find model numbers, read product labels, or explain exactly what they're seeing.\n\nAI Support & Resolution Agent starts with a photo instead. It recognises the type of product and reads the label for the brand, model and serial number. Anything it can't see clearly is left for the customer to fill in, not guessed.\n\n**Less back-and-forth. Better product identification. More informed support conversations.**",
     contribution: [
-      "The whole pipeline: OCR, image embeddings, matching, verification",
-      "A local vector store for catalogue matching",
-      "Camera capture and follow-up photo requests in the UI",
+      "Product design and the full customer support journey",
+      "On-device recognition: the MobileCLIP-S0 vision encoder on ONNX Runtime, matched against precomputed label embeddings",
+      "Label OCR and parsing for brand, model and serial number",
+      "Camera capture, the case workflow and the privacy rules for session data",
     ],
     features: [
-      "Reads label text with OCR (Tesseract)",
-      "Compares the photo to the catalogue with CLIP image embeddings",
-      "Verifies a match against both kinds of evidence before answering",
-      "Checks for visible physical damage",
-      "Asks for a specific follow-up photo when confidence is low",
-      "Guided, step-by-step troubleshooting for the identified product",
-      "Generates a ready-to-send support request for the company",
-      "Privacy-focused: photos are processed in the browser",
+      "Recognises the product type from a photo, on the device, with MobileCLIP-S0",
+      "Reads the brand, model and serial number from the label with Tesseract.js OCR",
+      "Fills in only what the photo actually showed; brands come from the label and are never guessed",
+      "Take a photo with the camera or upload one, then check and correct every detail",
+      "Guided support journey: possible causes to check and a drafted support email",
+      "A case timeline that follows the request through to a resolution",
+      "Privacy-focused: photos are processed in the browser and never uploaded",
     ],
-    stack: ["Next.js", "TypeScript", "Tesseract OCR", "CLIP embeddings", "Vector search", "Vision models"],
+    stack: ["Next.js", "React", "TypeScript", "MobileCLIP-S0", "ONNX Runtime", "Tesseract.js"],
     challenges: [
       {
         title: "Knowing when not to answer",
-        body: "A wrong model number is worse than no answer. Evidence is combined into one confidence score, and below the threshold the agent asks for the photo that would help most.",
+        body: "A wrong model number is worse than no answer. Only what the photo actually showed is filled in, brands are read from the label and never guessed, and the customer checks every detail before anything is sent.",
       },
       {
-        title: "Pluggable sources",
-        body: "The local catalogue and open-world search sit behind one provider interface, so new sources plug in without touching the orchestration.",
+        title: "Real AI, no uploads",
+        body: "Recognition runs entirely in the browser: the vision model and the OCR engine download once, then each photo is analysed on the device and never leaves it. MobileCLIP's 8-bit weights gave near-random results in testing, so it runs at full precision.",
       },
     ],
+    currentStatus: {
+      working: [
+        "Live at ai-support-agent-teal.vercel.app, in active development",
+        "On-device product recognition and label reading; photos are never uploaded",
+        "The guided support request: photo and problem, detail check, assistant steps and a case timeline",
+      ],
+      limitations: [
+        "Recognition chooses from a fixed list of 18 product types and reads only clearly printed label text, so the customer always checks the result",
+        "The first analysis downloads about 80 MB (the vision model and OCR engine); later analyses are fast while the browser keeps them cached",
+        "Contacting support teams isn't connected yet: the sent email and company replies are illustrative and follow one prepared script",
+        "The investigation matches keywords; it doesn't understand language",
+        "A case exists only in the visitor's browser tab: no accounts, and nothing is stored on a server",
+      ],
+      planned: [
+        "Product manual investigation",
+        "Warranty investigation",
+        "Evidence-based troubleshooting grounded in the photos",
+        "Manufacturer communication, case tracking and resolution management with real support teams",
+      ],
+    },
     links: [{ kind: "live", label: "Try it live", href: "https://ai-support-agent-teal.vercel.app/" }],
     linkNote: null,
   },
@@ -264,6 +247,32 @@ export const projects: Project[] = [
       { kind: "github", label: "View GitHub", href: "https://github.com/ashokreddy67w/smartliv-website" },
     ],
     linkNote: null,
+  },
+  {
+    slug: "ai-assistant",
+    name: "AI Assistant",
+    tier: "secondary",
+    when: "Jun 2025 – Jul 2026",
+    oneLine: "AI voice assistant that answered calls for restaurants, hotels and hostels",
+    role: "Built the product from scratch",
+    outcome: "Sold — July 2026",
+    commits: null,
+    shots: [],
+    intro:
+      "Started in June 2025 during my final year of college, AI Assistant was an AI-powered voice assistant I built from scratch. It automatically answered incoming calls and spoke naturally with callers, handled customer enquiries, and collected booking details for restaurants, hotels and hostels. I sold the product in July 2026.",
+    problem:
+      "Restaurants, hotels and hostels take customer enquiries and booking requests over the phone.\n\nAI Assistant answered those calls automatically and spoke naturally with callers, like a real person: it handled their enquiries and collected their booking details.",
+    contribution: ["Built the product from scratch", "Started it in June 2025, during my final year of college", "Sold the product in July 2026"],
+    features: [
+      "Answered incoming calls automatically",
+      "Spoke naturally with callers, like a real person",
+      "Handled customer enquiries",
+      "Collected booking details for restaurants, hotels and hostels",
+    ],
+    stack: [],
+    challenges: [],
+    links: [],
+    linkNote: "Sold in July 2026, so there is no public link or demo. It is no longer an active product of mine.",
   },
 ];
 

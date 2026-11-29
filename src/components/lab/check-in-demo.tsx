@@ -24,7 +24,7 @@ export function CheckInDemo() {
           {checkedIn ? "Check out" : "Check in"}
         </button>
       </div>
-      <ul className="mt-5 max-h-40 space-y-1 overflow-y-auto font-mono text-sm" aria-live="polite">
+      <ul className="font-code mt-5 max-h-40 space-y-1 overflow-y-auto text-sm" aria-live="polite">
         {log.length === 0 && <li className="text-muted">No events yet.</li>}
         {log.map((e, i) => (
           <li key={i} className="border-border flex justify-between border-t pt-1">

@@ -6,7 +6,8 @@ import { FadeIn } from "@/components/reveal";
 import { AgentConceptVisual, ComingSoonBadge } from "@/components/coming-soon";
 
 // Alternating, editorial project presentations: screenshot on one side, story and actions on the other.
-export function ProjectShowcase({ items }: { items: Project[] }) {
+// heading: h3 under a section h2 (home); h2 directly under the page h1 (/projects).
+export function ProjectShowcase({ items, heading: H = "h3" }: { items: Project[]; heading?: "h2" | "h3" }) {
   return (
     <ol className="space-y-28 sm:space-y-40">
       {items.map((p, i) => {
@@ -37,7 +38,7 @@ export function ProjectShowcase({ items }: { items: Project[] }) {
               <p className="text-muted font-mono text-xs tracking-[0.15em] uppercase">
                 <span className="text-accent">0{i + 1}</span> · {p.category ?? p.when}
               </p>
-              <h3 className="display mt-5 text-5xl text-balance sm:text-6xl">{p.name}</h3>
+              <H className="display mt-5 text-5xl text-balance sm:text-6xl">{p.name}</H>
               <p className="text-muted mt-5 text-lg leading-relaxed">{p.oneLine}.</p>
               <ul className="text-muted mt-6 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] tracking-wider uppercase">
                 {p.status && <li className="text-teal">Planned:</li>}

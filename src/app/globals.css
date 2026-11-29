@@ -29,9 +29,32 @@
   --color-accent-fg: var(--accent-fg);
   --color-teal: var(--teal);
   --color-code: var(--code-bg);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Typography: Inter for body and UI text, Geist for headings, Geist Mono only for code. */
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-geist-sans);
+  /* font-mono is the site's label/nav/button/badge style, so it maps to Inter (weight 500, set below). */
+  --font-mono: var(--font-inter);
+  --font-code: var(--font-geist-mono);
+  /* Tailwind's preflight styles <pre>/<code> from this token; keep code monospace. */
+  --default-mono-font-family: var(--font-geist-mono);
   --font-serif: var(--font-serif);
+}
+
+/* Headings are always Geist, even when they carry the label (font-mono) style, so this sits outside @layer. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+}
+
+@layer base {
+  /* Labels, nav, buttons and badges: Inter 500. Utilities such as font-semibold still win. */
+  .font-mono {
+    font-weight: 500;
+  }
 }
 
 body {
@@ -60,6 +83,7 @@ body::after {
 
 /* Oversized display type. */
 .display {
+  font-family: var(--font-heading);
   font-weight: 600;
   letter-spacing: -0.045em;
   line-height: 0.88;
@@ -168,7 +192,7 @@ body::after {
   text-underline-offset: 3px;
 }
 .prose-article :not(pre) > code {
-  font-family: var(--font-mono);
+  font-family: var(--font-code);
   font-size: 0.9em;
   background: var(--code-bg);
   border: 1px solid var(--border);
@@ -199,4 +223,10 @@ body::after {
     animation: none;
     opacity: 0;
   }
+}
+
+/* Mobile menu links are navigation: Inter 500 at the same size, not the Geist display face. */
+#mobile-menu .display {
+  font-family: var(--font-sans);
+  font-weight: 500;
 }

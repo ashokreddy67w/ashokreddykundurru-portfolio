@@ -42,14 +42,20 @@ export default function Home() {
             as="p"
             onLoad
             delay={0.2}
-            accent={["future", "one", "product"]}
-            text="Building the future, one product at a time."
-            className="display max-w-[16ch] text-[15vw] sm:text-[10.5vw] lg:text-[9.5rem]"
+            accent={["Products", "Problems"]} // "Technology" stays sans: the word mask clips serif descenders on the last line
+            text={site.tagline}
+            className="display max-w-[16ch] text-[13vw] sm:text-[10.5vw] lg:text-[9.5rem]"
           />
-          <div className="border-border text-muted mt-12 grid gap-6 border-t pt-6 font-mono text-xs tracking-[0.15em] uppercase sm:grid-cols-4">
+          <div className="border-border text-muted mt-12 grid gap-6 border-t pt-6 font-mono text-xs leading-relaxed tracking-[0.15em] uppercase sm:grid-cols-[auto_1fr_1fr_auto] sm:gap-x-10">
             <h1 className="text-fg">Ashok Reddy Kundurru</h1>
-            <p>Founder, EMAS Attendance</p>
-            <p>Freelance Full-Stack Developer · AI Builder</p>
+            {/* Lines break only between phrases, so a "·" never starts a line. */}
+            <p className="text-fg">
+              <span className="whitespace-nowrap">Co-Founder ·</span> <span className="whitespace-nowrap">Full-Stack Developer ·</span>{" "}
+              <span className="whitespace-nowrap">AI Engineer</span>
+            </p>
+            <p>
+              <span className="whitespace-nowrap">EMAS Attendance ·</span> <span className="whitespace-nowrap">AI Support &amp; Resolution Agent</span>
+            </p>
             <a href="#intro" className="hover:text-fg -my-3 flex items-center gap-2 py-3 sm:justify-self-end">
               Scroll <span className="inline-block animate-bounce motion-reduce:animate-none">↓</span>
             </a>
@@ -57,7 +63,7 @@ export default function Home() {
         </Container>
       </section>
 
-      {/* (01) Founder introduction */}
+      {/* (01) Introduction */}
       <section id="intro" className="scroll-mt-10 py-32 sm:py-48">
         <Container className="grid gap-16 lg:grid-cols-12">
           <div className="lg:col-span-3">
@@ -72,13 +78,13 @@ export default function Home() {
             />
             <FadeIn className="text-muted mt-16 grid gap-10 text-lg leading-relaxed sm:grid-cols-2">
               <p>
-                Right now that&apos;s <TextLink href="/emas">EMAS Attendance</TextLink>, my own attendance and employee management product. I started it in July
-                2026 and I&apos;ve written every line so far: the plan, the backend, the database, the web app and the phone apps.
+                Right now that&apos;s <TextLink href="/emas">EMAS Attendance</TextLink>, the attendance and workforce management product I co-founded. I started
+                it in July 2026 and I&apos;ve written every line so far: the plan, the backend, the database, the web app and the phone apps.
               </p>
               <p>
-                Alongside building <TextLink href="/emas">EMAS Attendance</TextLink>, I work as a freelance web developer, helping businesses turn their ideas
-                into functional, well-designed digital products. My work spans business websites, SaaS platforms like{" "}
-                <TextLink href="/projects/panditdesk">PanditDesk</TextLink>,{" "}
+                I&apos;m also a co-founder of the <TextLink href="/projects/ai-support-agent">AI Support &amp; Resolution Agent</TextLink>, an AI-powered
+                product support and resolution platform in active development. Alongside both products, I work as a freelance web developer, helping businesses
+                turn their ideas into functional, well-designed digital products. My work spans business websites, SaaS platforms like{" "}
                 <TextLink href="/projects/qr-restaurant-ordering">QR-based restaurant ordering systems</TextLink>, backend applications, and AI-powered
                 solutions. I&apos;m particularly interested in building AI systems that communicate uncertainty instead of making unsupported guesses.{" "}
                 <TextLink href="/about">More about Ashok Reddy Kundurru</TextLink>.
@@ -96,13 +102,12 @@ export default function Home() {
               <Label n="02">Flagship product</Label>
               <Image src="/shots/emas-icon.png" alt="EMAS app icon" width={96} height={96} className="mt-10 rounded-2xl" />
               <h2 className="display mt-8 text-7xl sm:text-8xl">
-                EMAS
-                <span className="serif text-accent block text-5xl normal-case sm:text-6xl">Attendance</span>
+                EMAS <span className="serif text-accent block text-5xl normal-case sm:text-6xl">Attendance</span>
               </h2>
               <p className="text-muted mt-8 max-w-md text-lg leading-relaxed">
                 Attendance and employee management for teams. People check in from their phone, managers see who&apos;s in, HR gets the records.
               </p>
-              <p className="text-muted mt-6 font-mono text-xs tracking-[0.15em] uppercase">Jul 2026 – now · 395 commits, all mine</p>
+              <p className="text-muted mt-6 font-mono text-xs tracking-[0.15em] uppercase">Jul 2026 – now · All code written by me</p>
               <div className="mt-10 flex flex-wrap items-center gap-6">
                 <a
                   href="https://emasattendance.com/"
@@ -237,8 +242,8 @@ export default function Home() {
               <RevealText accent={["not", "sure."]} text="An AI that knows when it's not sure." className="display mt-6 text-5xl sm:text-7xl" />
             </div>
             <p className="text-muted self-end text-lg leading-relaxed lg:col-span-5 lg:col-start-8">
-              How my AI support agent identifies a product from a photo. Step through the pipeline, then play with the rule that decides whether to answer or
-              ask for a better photo.
+              How an early prototype of the AI Support &amp; Resolution Agent matched a product photo against a catalogue. Step through the pipeline, then play
+              with the rule that decides whether to answer or ask for a better photo.
             </p>
           </div>
           <FadeIn className="mt-16">
