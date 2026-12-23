@@ -59,10 +59,17 @@ const personJsonLd = {
   "@id": `${site.url}/#person`,
   name: site.name,
   url: site.url,
-  jobTitle: site.role,
+  image: `${site.url}/ashok-reddy-kundurru.png`,
+  jobTitle: ["Co-Founder", "Full-Stack Developer", "AI Engineer"],
+  worksFor: {
+    "@type": "Organization",
+    "@id": "https://emasattendance.com/#organization",
+    name: "EMAS Attendance",
+    url: "https://emasattendance.com/",
+    founder: { "@id": `${site.url}/#person` },
+  },
   email: `mailto:${site.email}`,
-  description:
-    "Co-Founder, Full-Stack Developer and AI Engineer. Co-Founder of EMAS Attendance and the AI Support & Resolution Agent, writing the code for SaaS products, backend systems and AI-powered applications.",
+  description: site.description,
   // Only technologies shown in the portfolio's own project stacks and case studies.
   knowsAbout: [
     "Full-stack development",
@@ -84,7 +91,7 @@ const personJsonLd = {
     "On-device machine learning",
     "ONNX Runtime",
   ],
-  sameAs: [...socials.map((s) => s.href), "https://emasattendance.com/founder"],
+  sameAs: socials.filter((s) => s.primary).map((s) => s.href),
 };
 
 const websiteJsonLd = {

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { site } from "@/lib/site";
 import { pageMetadata } from "@/lib/metadata";
 import { PageHero, TextLink } from "@/components/ui";
@@ -7,8 +8,8 @@ import { getProject } from "@/lib/projects";
 import { socials } from "@/lib/social";
 
 export const metadata = pageMetadata(
-  "About",
-  "Ashok Reddy Kundurru: Co-Founder, Full-Stack Developer and AI Engineer. Co-founder of EMAS Attendance and the AI Support & Resolution Agent, and a freelance web developer.",
+  "About Me · Co-Founder of EMAS Attendance",
+  "Meet Ashok Reddy Kundurru, Co-Founder of EMAS Attendance. Learn how he builds mobile attendance tools, web dashboards and the services behind them.",
   "/about",
 );
 
@@ -43,12 +44,12 @@ export default function AboutPage() {
       />
       <PageHero
         label="About"
-        title="Developer. Co-Founder."
+        title={site.name}
         lead={
-          <p>
-            I&apos;m {site.name}, a co-founder, full-stack developer and AI engineer, interested in building practical technology products and solving
-            real-world problems through software. I write the code for the products I build.
-          </p>
+          <div className="flex flex-col gap-6 sm:flex-row sm:items-center">
+            <Image src="/ashok-reddy-kundurru.png" width={160} height={160} alt="Ashok Reddy Kundurru at his office" className="rounded-2xl" />
+            <p>I&apos;m Co-Founder of EMAS Attendance, a full-stack developer and an AI engineer. I build tools for employees, managers and HR teams.</p>
+          </div>
         }
       />
 
@@ -89,8 +90,13 @@ export default function AboutPage() {
       >
         <div className="max-w-2xl space-y-6">
           <p>
-            I&apos;m a co-founder of <TextLink href="/emas">EMAS Attendance</TextLink>, where I&apos;m developing an employee management and attendance
-            platform. My <TextLink href="https://emasattendance.com/founder">profile</TextLink> is on the EMAS site.
+            My co-founder and I develop <TextLink href="/emas">EMAS Attendance</TextLink> for office, remote and field teams. I lead the engineering work.
+            When an employee requests leave from a phone, I work on both the form they use and the dashboard where their manager reviews the request.
+          </p>
+          <p>
+            I build the APIs in Python and FastAPI and design the PostgreSQL tables and access policies that separate each organization’s records.
+            I also develop the Next.js web interface and the Android and iOS apps with Capacitor.
+            My <TextLink href="https://emasattendance.com/founder">EMAS founder profile</TextLink> details my responsibilities.
           </p>
           <p>
             I&apos;m also a co-founder of the <TextLink href="/projects/ai-support-agent">AI Support &amp; Resolution Agent</TextLink>, an AI-powered product

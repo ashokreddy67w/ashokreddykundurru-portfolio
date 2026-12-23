@@ -34,5 +34,5 @@ Next.js, React, TypeScript, Tailwind CSS, Java, Spring Boot, Python, FastAPI, Po
 
 ## Profiles
 
-- LinkedIn: https://www.linkedin.com/in/kundurru-ashok-reddy-8b6b463a3/
+- LinkedIn: https://www.linkedin.com/in/ashok-reddy-kundurru-8b6b463a3/
 - GitHub: https://github.com/ashokreddy67w
