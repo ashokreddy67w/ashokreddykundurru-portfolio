@@ -63,15 +63,9 @@ export default function Home() {
             className="display max-w-[16ch] text-[13vw] sm:text-[10.5vw] lg:text-[9.5rem]"
           />
           <div className="border-border text-muted mt-12 grid gap-6 border-t pt-6 font-mono text-xs leading-relaxed tracking-[0.15em] uppercase sm:grid-cols-[auto_1fr_1fr_auto] sm:gap-x-10">
-            <h1 className="text-fg">Ashok Reddy Kundurru</h1>
-            {/* Lines break only between phrases, so a "·" never starts a line. */}
-            <p className="text-fg">
-              <span className="whitespace-nowrap">Co-Founder ·</span> <span className="whitespace-nowrap">Full-Stack Developer ·</span>{" "}
-              <span className="whitespace-nowrap">AI Engineer</span>
-            </p>
-            <p>
-              <span className="whitespace-nowrap">EMAS Attendance ·</span> <span className="whitespace-nowrap">AI Support &amp; Resolution Agent</span>
-            </p>
+            <h1 className="text-fg text-xl font-semibold tracking-normal normal-case">{site.name}</h1>
+            <p className="text-fg">Co-Founder of EMAS Attendance</p>
+            <p>Full-Stack Developer · AI Engineer</p>
             <a href="#intro" className="hover:text-fg -my-3 flex items-center gap-2 py-3 sm:justify-self-end">
               Scroll <span className="inline-block animate-bounce motion-reduce:animate-none">↓</span>
             </a>
@@ -94,8 +88,8 @@ export default function Home() {
             />
             <FadeIn className="text-muted mt-16 grid gap-10 text-lg leading-relaxed sm:grid-cols-2">
               <p>
-                Right now that&apos;s <TextLink href="/emas">EMAS Attendance</TextLink>, the attendance and workforce management product I co-founded. I started
-                it in July 2026 and I&apos;ve written every line so far: the plan, the backend, the database, the web app and the phone apps.
+                I lead engineering for <TextLink href="/emas">EMAS Attendance</TextLink>. My work connects the mobile check-in screen to the database
+                and the dashboard managers use to review attendance. Read my <TextLink href="https://emasattendance.com/founder">EMAS founder profile</TextLink>.
               </p>
               <p>
                 I&apos;m also a co-founder of the <TextLink href="/projects/ai-support-agent">AI Support &amp; Resolution Agent</TextLink>, an AI-powered
@@ -123,7 +117,7 @@ export default function Home() {
               <p className="text-muted mt-8 max-w-md text-lg leading-relaxed">
                 Attendance and employee management for teams. People check in from their phone, managers see who&apos;s in, HR gets the records.
               </p>
-              <p className="text-muted mt-6 font-mono text-xs tracking-[0.15em] uppercase">Jul 2026 – now · All code written by me</p>
+              <p className="text-muted mt-6 font-mono text-xs tracking-[0.15em] uppercase">Jul 2026 – now · Co-Founder of EMAS Attendance</p>
               <div className="mt-10 flex flex-wrap items-center gap-6">
                 <a
                   href="https://emasattendance.com/"

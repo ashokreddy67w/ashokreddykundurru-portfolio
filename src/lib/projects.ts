@@ -46,14 +46,14 @@ export const projects: Project[] = [
     when: "Jul 2026 – now",
     oneLine: "Employee management and attendance for office, remote and field teams",
     role: "Co-Founder",
-    commits: "All code written by me",
+    commits: "Co-Founder of EMAS Attendance",
     shots: [
       desktop("/shots/emas-site.jpg", "EMAS product website hero", "emasattendance.com, the live product site"),
       desktop("/shots/emas-features.jpg", "EMAS feature overview", "Features: attendance, leave, GPS, shifts, roles"),
       desktop("/shots/emas-how.jpg", "EMAS how it works", "Onboarding flow from organization setup to attendance review"),
     ],
     intro:
-      "EMAS is the attendance and workforce management SaaS I co-founded, and I write its code. Employees check in from their phone, managers see who's in, and HR gets clean records and leave approvals.",
+      "I lead full-stack engineering as Co-Founder of EMAS Attendance. Employees check in from their phone, managers see who's in, and HR gets clean records and leave approvals.",
     problem:
       "A lot of teams still track attendance on spreadsheets, paper registers and WhatsApp. Nobody can say for sure who checked in, where, or when, and every branch does it a bit differently.",
     contribution: [
