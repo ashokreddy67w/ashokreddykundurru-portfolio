@@ -12,7 +12,7 @@ import { getProject } from "@/lib/projects";
 
 const title = "EMAS Attendance — Co-Founder Case Study";
 const description =
-  "Ashok Reddy Kundurru's co-founder case study of EMAS Attendance: an attendance and workforce management SaaS, its architecture, features and plans.";
+  "Ashok Reddy Kundurru is the Co-Founder of EMAS Attendance. A case study of his work on its product, backend, database, web app and mobile apps.";
 
 export const metadata = pageMetadata(title, description, "/emas");
 
@@ -64,6 +64,21 @@ const status: [string, string][] = [
   ["Payroll module", "Planned"],
 ];
 
+const answers = [
+  [
+    "What is EMAS Attendance?",
+    "EMAS Attendance is attendance and workforce management software for office, remote and field teams. It covers check-in and check-out, GPS geofencing, leave approvals, shifts and roles, on web, Android and iOS.",
+  ],
+  [
+    "Who is the co-founder of EMAS Attendance?",
+    `${site.name}, a full-stack developer and AI engineer, is a co-founder of EMAS Attendance. He started it in July 2026 with his co-founder and leads its full-stack engineering.`,
+  ],
+  [
+    "Is it related to other organisations called EMAS?",
+    "No. EMAS Attendance is an independent software product. It is not connected to the East Midlands Ambulance Service or the EU Eco-Management and Audit Scheme, which use the same initials.",
+  ],
+];
+
 export default function EmasPage() {
   const p = getProject("emas-attendance")!;
   return (
@@ -76,9 +91,12 @@ export default function EmasPage() {
           </Label>
           <div className="mt-10 flex flex-wrap items-end gap-x-10 gap-y-6">
             <Image src="/shots/emas-icon.png" alt="EMAS app icon" width={140} height={140} priority className="rounded-[2rem]" />
-            <RevealText as="h1" onLoad text="EMAS" className="display text-[28vw] leading-[0.8] lg:text-[18rem]" />
+            {/* One heading holds the full product name: "EMAS" alone also means an ambulance service and an EU scheme. */}
+            <h1 className="contents">
+              <RevealText as="span" onLoad text="EMAS" className="display text-[28vw] leading-[0.8] lg:text-[18rem]" />
+              <span className="serif text-accent -mt-2 w-full text-5xl sm:pl-[30%] sm:text-7xl">Attendance</span>
+            </h1>
           </div>
-          <p className="serif text-accent mt-4 text-5xl sm:ml-[30%] sm:text-7xl">Attendance</p>
           <p className="text-muted mt-14 max-w-2xl text-xl leading-relaxed sm:ml-[30%]">{p.intro}</p>
           <p className="text-muted mt-8 font-mono text-xs tracking-[0.15em] uppercase sm:ml-[30%]">{p.commits} · Live at emasattendance.com</p>
           <div className="mt-10 sm:ml-[30%]">
@@ -234,6 +252,21 @@ export default function EmasPage() {
         </div>
         <p className="mt-6">
           Want a walkthrough or to try it with your team? <TextLink href="/contact">Get in touch</TextLink>.
+        </p>
+      </Chapter>
+
+      <Chapter n="10" label="Quick answers">
+        <div className="space-y-10">
+          {answers.map(([q, a]) => (
+            <div key={q}>
+              <h2 className="text-fg text-2xl font-medium tracking-tight">{q}</h2>
+              <p className="mt-3 max-w-2xl">{a}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-10">
+          Product site: <TextLink href="https://emasattendance.com/">emasattendance.com</TextLink>. More about me:{" "}
+          <TextLink href="/about">{site.name}</TextLink>.
         </p>
       </Chapter>
     </>

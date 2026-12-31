@@ -58,6 +58,7 @@ const personJsonLd = {
   "@type": "Person",
   "@id": `${site.url}/#person`,
   name: site.name,
+  alternateName: "Kundurru Ashok Reddy", // surname-first order, common in India
   url: site.url,
   image: `${site.url}/ashok-reddy-kundurru.png`,
   jobTitle: ["Co-Founder", "Full-Stack Developer", "AI Engineer"],

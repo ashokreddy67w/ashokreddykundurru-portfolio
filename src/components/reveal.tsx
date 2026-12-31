@@ -19,7 +19,7 @@ export function RevealText({
   accent = [],
 }: {
   text: string;
-  as?: "h1" | "h2" | "p";
+  as?: "h1" | "h2" | "p" | "span";
   className?: string;
   delay?: number;
   onLoad?: boolean;

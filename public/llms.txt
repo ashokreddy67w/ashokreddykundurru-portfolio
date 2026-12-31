@@ -1,14 +1,14 @@
 # Ashok Reddy Kundurru
 
-> Co-Founder | Full-Stack Developer | AI Engineer. Building Products. Solving Problems. Engineering Technology.
+> Co-Founder of EMAS Attendance | Full-Stack Developer | AI Engineer. Building Products. Solving Problems. Engineering Technology.
 
 Official portfolio: https://ashokreddykundurru.com
 
-Ashok Reddy Kundurru is a co-founder, full-stack developer and AI engineer. He is a co-founder of EMAS Attendance and of the AI Support & Resolution Agent, and he writes the code for both. He also works as a freelance web developer for businesses.
+Ashok Reddy Kundurru (also written Kundurru Ashok Reddy) is the Co-Founder of EMAS Attendance, a full-stack developer and AI engineer. At EMAS he contributes to product development and leads full-stack engineering. He is also a co-founder of the AI Support & Resolution Agent. He also works as a freelance web developer for businesses.
 
 ## Products
 
-- [EMAS Attendance](https://ashokreddykundurru.com/emas): attendance and workforce management SaaS. Employees check in from their phone, managers see who's in, and HR gets clean records and leave approvals. Role: Co-Founder, since July 2026. He has written its code: the plan, the backend, the database, the web app and the phone apps. Status: live at https://emasattendance.com/. Stack: Next.js, React, TypeScript, Tailwind CSS, FastAPI, Python, PostgreSQL, Redis, Capacitor.
+- [EMAS Attendance](https://ashokreddykundurru.com/emas): attendance and workforce management SaaS. Employees check in from their phone, managers see who's in, and HR gets clean records and leave approvals. Role: Co-Founder, since July 2026. He contributes to product development and leads full-stack engineering: the backend, the database, the web app and the phone apps. Status: live at https://emasattendance.com/. Stack: Next.js, React, TypeScript, Tailwind CSS, FastAPI, Python, PostgreSQL, Redis, Capacitor.
 - [AI Support & Resolution Agent](https://ashokreddykundurru.com/projects/ai-support-agent): AI-powered product support and resolution platform. It helps customers identify their product from a photo, look into the problem and reach support. Role: Co-Founder, since September 2026. Status: in active development, live at https://ai-support-agent-teal.vercel.app/. Product recognition and label reading run on the customer's device and photos are never uploaded; contacting support teams is not connected yet, so the sent email and company replies are illustrative. Stack: Next.js, React, TypeScript, MobileCLIP-S0, ONNX Runtime, Tesseract.js.
 
 ## Other work
@@ -34,5 +34,6 @@ Next.js, React, TypeScript, Tailwind CSS, Java, Spring Boot, Python, FastAPI, Po
 
 ## Profiles
 
+- EMAS Attendance founder profile: https://emasattendance.com/founder
 - LinkedIn: https://www.linkedin.com/in/ashok-reddy-kundurru-8b6b463a3/
 - GitHub: https://github.com/ashokreddy67w
