@@ -113,7 +113,7 @@ export function reply(question: string): Reply {
       };
     case "about":
       return {
-        text: "Ashok Reddy Kundurru is a Co-Founder, Full-Stack Developer and AI Engineer. He's a co-founder of EMAS Attendance, an attendance and workforce management SaaS, and of the AI Support & Resolution Agent, an AI-powered product support platform in active development. He writes the code for both, and works as a freelance full-stack developer on business websites, SaaS platforms, backend systems and AI-powered applications.",
+        text: "Ashok Reddy Kundurru is the Co-Founder of EMAS Attendance, a Full-Stack Developer and an AI Engineer. He leads full-stack engineering for EMAS, an attendance and workforce management SaaS. He's also a co-founder of the AI Support & Resolution Agent, an AI-powered product support platform in active development, and works as a freelance full-stack developer on business websites, SaaS platforms, backend systems and AI-powered applications.",
         links: [{ label: "About Ashok Reddy Kundurru", href: "/about" }],
         chips: ["What is EMAS?", "What's your tech stack?"],
       };
