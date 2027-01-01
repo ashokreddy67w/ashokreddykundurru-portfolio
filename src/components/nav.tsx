@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { AnimatePresence, MotionConfig, motion } from "framer-motion";
 import { nav, site } from "@/lib/site";
 
 export function Nav() {
@@ -51,30 +50,25 @@ export function Nav() {
           {open ? "Close" : "Menu"}
         </button>
       </nav>
-      <MotionConfig reducedMotion="user">
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              id="mobile-menu"
-              initial={{ clipPath: "inset(0 0 100% 0)" }}
-              animate={{ clipPath: "inset(0 0 0% 0)" }}
-              exit={{ clipPath: "inset(0 0 100% 0)" }}
-              transition={{ duration: 0.5, ease: [0.76, 0, 0.24, 1] }}
-              className="bg-bg fixed inset-0 -z-10 flex flex-col justify-end px-5 pb-12 lg:hidden"
+      {/* Stays mounted so it can animate closed; "invisible" keeps it away from the keyboard and screen readers. */}
+      <div
+        id="mobile-menu"
+        className={`bg-bg fixed inset-0 -z-10 flex flex-col justify-end px-5 pb-12 transition-[clip-path,visibility] duration-500 ease-[cubic-bezier(0.76,0,0.24,1)] motion-reduce:transition-none lg:hidden ${open ? "visible [clip-path:inset(0)]" : "invisible [clip-path:inset(0_0_100%_0)]"}`}
+      >
+        <ul>
+          {nav.map((n, i) => (
+            <li
+              key={n.href}
+              style={{ transitionDelay: open ? `${150 + i * 50}ms` : "0ms" }}
+              className={`transition duration-500 motion-reduce:transition-none ${open ? "" : "translate-y-10 opacity-0"}`}
             >
-              <ul>
-                {nav.map((n, i) => (
-                  <motion.li key={n.href} initial={{ y: 40, opacity: 0 }} animate={{ y: 0, opacity: 1 }} transition={{ delay: 0.15 + i * 0.05 }}>
-                    <Link href={n.href} className="display block py-1 text-[min(15vw,3.75rem)] text-white">
-                      {n.label}
-                    </Link>
-                  </motion.li>
-                ))}
-              </ul>
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </MotionConfig>
+              <Link href={n.href} prefetch={open ? null : false} className="display block py-1 text-[min(15vw,3.75rem)] text-white">
+                {n.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
     </header>
   );
 }

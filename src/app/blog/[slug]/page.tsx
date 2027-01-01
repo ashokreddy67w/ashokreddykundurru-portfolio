@@ -29,6 +29,7 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
     url: `${site.url}/blog/${p.slug}`,
     mainEntityOfPage: `${site.url}/blog/${p.slug}`,
     image: `${site.url}/opengraph-image`,
+    datePublished: p.published,
     author: { "@type": "Person", "@id": `${site.url}/#person`, name: site.name, url: site.url },
   };
 
@@ -41,7 +42,17 @@ export default async function PostPage({ params }: PageProps<"/blog/[slug]">) {
         </Link>
         <p className="text-accent mt-12 font-mono text-xs tracking-[0.15em] uppercase">{p.category}</p>
         <h1 className="display mt-6 max-w-[18ch] text-5xl sm:text-7xl">{p.title}</h1>
-        <p className="text-muted mt-5">By {site.name}</p>
+        <p className="text-muted mt-5">
+          By {site.name}
+          {p.published && (
+            <>
+              {" · "}
+              <time dateTime={p.published}>
+                {new Date(p.published).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" })}
+              </time>
+            </>
+          )}
+        </p>
         {p.sample && (
           <p className="border-border text-muted mt-8 inline-block border px-4 py-2 font-mono text-xs tracking-[0.15em] uppercase">
             Draft · still being written
