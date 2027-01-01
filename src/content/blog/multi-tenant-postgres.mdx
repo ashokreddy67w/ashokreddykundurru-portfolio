@@ -1,4 +1,6 @@
-In a multi-tenant app, one missing `WHERE company_id = ?` can show one customer another customer's data. Row-level security moves that rule into the database.
+In a multi-tenant app, one missing `WHERE company_id = ?` can show one customer another customer's data. [EMAS Attendance](/emas) stores attendance records for many companies in one PostgreSQL database, so I didn't want that rule to depend on me remembering it in every query.
+
+Row-level security (RLS) moves the rule into the database.
 
 ## The policy
 
@@ -10,6 +12,32 @@ CREATE POLICY tenant_isolation ON attendance
   USING (company_id::text = current_setting('app.company_id', true));
 ```
 
+`ENABLE` turns policies on for ordinary roles. `FORCE` applies them to the table's owner as well.
+
+The comparison is done as text on purpose. If no company has been set, `current_setting` returns null or an empty string. Neither equals a real ID, so the query returns no rows. Casting an empty string to a number would raise an error instead.
+
 ## Setting the tenant
 
-The server sets `app.company_id` at the start of each transaction, from the authenticated user, never from client input. If it's missing, the policy matches nothing: the system **fails closed**.
+The server sets the company at the start of each transaction, from the signed-in user and never from something the client sent:
+
+```sql
+SELECT set_config('app.company_id', '42', true);
+```
+
+The last argument matters. `true` limits the setting to the current transaction. Connections are pooled and reused, so a setting that outlived its transaction could follow the connection into another customer's request.
+
+If the server forgets this step, the result is an empty page, not a leak. The system **fails closed**.
+
+## Three things that catch people out
+
+**Superusers ignore every policy.** So does any role with `BYPASSRLS`, even on tables with `FORCE`. Your policies can be correct and still do nothing if the app connects as the wrong role. Give the app its own restricted role, and run migrations as a different one.
+
+**Migrations can hit the policies too.** With `FORCE` on, a migration that updates rows as the table owner may quietly match nothing. Ours have to switch `FORCE` off and back on inside the same transaction.
+
+**Background jobs have no signed-in user.** A reminder job that never sets a company sees zero rows and finishes without an error. Nothing crashes, and no reminders go out. Make each job set its company explicitly.
+
+## Test it as the app
+
+Run your isolation tests with the same database role the app uses. Create two companies, set the context to the first, and check that the second one's rows can't be read or changed. Then run a query with no company set and check that you get nothing back.
+
+RLS doesn't replace permission checks. It won't stop an employee from opening a page meant for HR. What it does is make the worst mistake, one company seeing another's data, much harder to make by accident.

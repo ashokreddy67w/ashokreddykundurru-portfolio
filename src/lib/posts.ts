@@ -15,28 +15,31 @@ export type Post = {
   summary: string;
   category: (typeof categories)[number];
   sample: boolean;
+  published?: string; // YYYY-MM-DD, set when sample becomes false
 };
 
 export const posts: Post[] = [
   {
-    slug: "rest-api-spring-boot",
-    title: "Designing a clean REST API with Spring Boot",
-    summary: "Controller, service, repository, and why the boundaries matter.",
-    category: "Java & Spring Boot",
-    sample: true,
+    slug: "why-i-built-emas",
+    title: "Why I started building EMAS Attendance",
+    summary: "From a spreadsheet problem to a product.",
+    category: "Founder Journey",
+    sample: false,
+    published: "2027-01-01",
   },
   {
     slug: "multi-tenant-postgres",
     title: "Multi-tenant data with PostgreSQL row-level security",
     summary: "Making the database refuse cross-tenant reads, even when the app forgets a filter.",
     category: "Database Engineering",
-    sample: true,
+    sample: false,
+    published: "2027-01-01",
   },
   {
-    slug: "why-i-built-emas",
-    title: "Why I started building EMAS Attendance",
-    summary: "From a spreadsheet problem to a product.",
-    category: "Founder Journey",
+    slug: "rest-api-spring-boot",
+    title: "Designing a clean REST API with Spring Boot",
+    summary: "Controller, service, repository, and why the boundaries matter.",
+    category: "Java & Spring Boot",
     sample: true,
   },
 ];

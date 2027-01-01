@@ -1,11 +1,36 @@
-Every product starts with a problem someone is tired of. For EMAS Attendance, it was attendance tracked in spreadsheets and chat messages.
+A lot of teams still track attendance in spreadsheets, paper registers and WhatsApp messages. When someone asks who was on site last Tuesday, nobody can answer with confidence. [EMAS Attendance](/emas) is the product I co-founded to fix that, and I lead its engineering.
 
-## Start small
+## I wrote documents first
 
-The first version did one thing: let employees check in and out, and let a manager see it. Everything else came after real feedback.
+EMAS began on 13 July 2026 with seven planning documents and no code: vision, requirements, roles and permissions, database design, API design, wireframes and a roadmap.
 
-## What I learned
+The problem statement in the first one still describes the product. Attendance systems get tied to one device in one building. Companies with several branches can't see them together. People who work in the field have no reliable way to check in at all.
 
-- Talk to the people who have the problem before writing code.
-- Security and data isolation are product features, not afterthoughts.
-- One codebase for web and mobile kept a small team fast.
+Two decisions from those documents shaped everything after them:
+
+- **Every company's data is isolated from the start.** Adding that later would have meant touching every table and every query.
+- **Attendance has to work away from the office.** A fingerprint reader on a wall does nothing for a technician at a customer's site, so GPS check-in was in the plan from day one.
+
+## What the plan got wrong
+
+The vision document put native mobile apps outside the first release. The web app would be responsive, and that would be enough.
+
+It wasn't. Attendance happens on a phone, and a phone app can ask for location properly and send notifications. EMAS now has Android and iOS apps, built from the same codebase as the web app with Capacitor.
+
+The roadmap was wrong too. It planned GPS attendance for late September. The first geofencing code went in on 29 July.
+
+## The hard parts were not the features
+
+A check-in button is easy. These took the time:
+
+- **GPS is messy.** Accuracy changes from phone to phone and gets worse indoors. The server decides whether a check-in is inside the geofence, not the app.
+- **Two taps at the same moment.** Concurrent check-ins had to end in one record and a clear message, not two records.
+- **Sessions inside a phone app.** Cookies, CSRF protection and refresh tokens have to behave the same in the app as they do in a browser.
+
+## What I would tell someone starting
+
+1. Write the plan down, then expect parts of it to be wrong. Mine was useful because I could see exactly where I had changed my mind.
+2. Decide how customers' data is separated before you write the second table. I wrote about [how EMAS does it in PostgreSQL](/blog/multi-tenant-postgres).
+3. Build for where the work happens. For attendance, that is a phone in someone's hand.
+
+EMAS is live at [emasattendance.com](https://emasattendance.com/), and the [case study](/emas) covers the architecture and what's still in progress.
