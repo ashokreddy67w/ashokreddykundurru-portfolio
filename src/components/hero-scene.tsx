@@ -109,7 +109,9 @@ export function HeroScene({ className = "" }: { className?: string }) {
     let idle: number | undefined;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const load = () => {
-      if (!cancelled && mount.current) cleanup = start(mount.current);
+      if (cancelled || !mount.current) return;
+      cleanup();
+      cleanup = start(mount.current, load);
     };
     const schedule = () => {
       timer = setTimeout(() => {
@@ -132,7 +134,7 @@ export function HeroScene({ className = "" }: { className?: string }) {
   return <div ref={mount} aria-hidden className={className} />;
 }
 
-function start(el: HTMLDivElement) {
+function start(el: HTMLDivElement, restart: () => void) {
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const canvas = document.createElement("canvas");
   const gl = canvas.getContext("webgl", { antialias: false, powerPreference: "low-power" });
@@ -152,6 +154,9 @@ function start(el: HTMLDivElement) {
   gl.useProgram(program);
   canvas.style.cssText = "display:block;width:100%;height:100%";
   el.appendChild(canvas);
+  // The browser can drop the GPU context at any time, and only gives it back if the event is cancelled.
+  canvas.addEventListener("webglcontextlost", (e) => e.preventDefault());
+  canvas.addEventListener("webglcontextrestored", restart);
 
   const points = spherePoints(matchMedia("(max-width: 640px)").matches ? 24 : 48);
   gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
